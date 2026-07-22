@@ -7,18 +7,20 @@
     "regression": "npx playwright test",
     "webTests": "npx playwright test --grep @Web",
     "APITests": "npx playwright test --grep @API",
-    "SafariNewConfig": "npx playwright test --config playwright.config1.js --project=safari"
+    "SafariNewConfig": "npx playwright test --config playwright.config1.js --project=safari",
+    "CucumberRegression": "npx cucumber-js --tags '@Regression' --retry 1 --exit --format html:cucumber-report.html",
+    "CucumberParallel": "npx cucumber-js --parallel 2 --exit --format html:cucumber-report.html"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@cucumber/cucumber": "*",
+    "@cucumber/cucumber": "^13.2.0",
     "@playwright/cli": "^0.1.17",
     "@playwright/mcp": "^0.0.78",
     "@playwright/test": "^1.61.1",
-    "allure-playwright": "^2.0.0-beta.15",
-    "typescript": "^5.4.5"
+    "allure-playwright": "^2.15.1",
+    "typescript": "^5.9.3"
   },
   "dependencies": {
     "exceljs": "^4.4.0"

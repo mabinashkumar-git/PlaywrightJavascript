@@ -3,9 +3,10 @@
  import {customTest} from '../utils_ts/test-base';
 
 import {POManager} from '../pageobjects_ts/POManager';
+import placeorderTestData from '../utils/placeorderTestData.json';
 
  //Json->string->js object
- const dataset =  JSON.parse(JSON.stringify(require("../utils/placeorderTestData.json")));
+ const dataset =  JSON.parse(JSON.stringify(placeorderTestData));
 
  
 for(const data of dataset)
