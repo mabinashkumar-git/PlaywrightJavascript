@@ -1,6 +1,13 @@
 # https://playwright.dev/docs/test-assertions#expectpagetohavetitletitle-options
 * https://playwright.dev/docs/test-timeouts
 
+Install playwright -> npm init playwright@latest
+Install agents and mcp server -> npx playwright init-agents --loop=vscode
+
+https://playwright.dev/agent-cli/introduction
+https://github.com/microsoft/playwright-cli
+
+
 * npx playwright test --headed
 * npx playwright test llc.spec.js --headed
 * npx playwright test llc.spec.js --debug --headed
@@ -30,6 +37,12 @@
 # npm install --save-dev typescript
 
 # npm install @cucumber/cucumber
+
+# npm init @azure/playwright@latest
+
+
+https://playwright.dev/docs/ci-intro
+
 
 https://allurereport.org/docs/playwright/
 https://www.npmjs.com/package/allure-playwright
