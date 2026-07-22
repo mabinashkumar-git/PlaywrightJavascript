@@ -34,9 +34,11 @@ const config = {
         browserName : 'chromium',
         headless : false,
         screenshot : 'on',
+        // screenshot : 'only-on-failure',
         video: 'retain-on-failure',
+        // video: 'on-first-retry',
         ignoreHttpsErrors:true,
-        permissions:['geolocation'],
+        permissions:['geolocation'],  //allowing location access in browser, when popup appears
         
         trace : 'on',//off,on
        // ...devices['']

@@ -1,3 +1,53 @@
+# https://playwright.dev/docs/test-assertions#expectpagetohavetitletitle-options
+* https://playwright.dev/docs/test-timeouts
+
+* npx playwright test --headed
+* npx playwright test llc.spec.js --headed
+* npx playwright test llc.spec.js --debug --headed
+* npx playwright codegen https://rahulshettyacademy.com/loginpagePractise/
+* npx playwright test tests/ClientAppPO.specs.js --config playwright.config1.js. --project=safari
+* npx playwright test --grep @Web
+* npx playwright test --grep @Web --reporter=line,allure-playwright
+  allure generate ./allure-results --clean    -> First run the command in line for 9 which excutes scripts, then run this command which generates allure report by cleaning the old reports under "allure-report folder"
+  allure open ./allure-report                 -> Then run this commsnd, this will open report
+
+* npm run regression
+  npm run webTests
+  npm run APITests
+  npm run SafariNewConfig     -> This will pick value from package.json where it is mention with proper npm commands which script to trigger. Please check package.json scripts array i.e. present in line 6
+
+* npx cucumber-js
+* npx cucumber-js --tags "@regression" --exit
+* npx cucumber-js features/greeting.feature --tags --parallel 2 --exit --format html:cucumber-report.html
+* npx cucumber-js --tags "@Regression" --retry 1 --exit --format html:cucumber-report.html
+
+* npm run CucumberRegression -> Is picked from package.json
+* npm run CucumberParallel   -> Is picked from package.json
+
+# npm install -> Run this once after importing
+# npm i -D @playwright/test allure-playwright
+
+# npm install --save-dev typescript
+
+# npm install @cucumber/cucumber
+
+https://allurereport.org/docs/playwright/
+https://www.npmjs.com/package/allure-playwright
+
+https://playwright.dev/docs/test-agents
+
+Install mcp server -> npx playwright init-agents --loop=vscode
+/Users/abinash/Documents/Personal/Code Worspace/Playwright/PlaywrightJavascript/tests/Calendar.spec.js
+
+https://playwright.dev/agent-cli/introduction
+https://github.com/microsoft/playwright-cli
+
+npm install exceljs --savedev
+
+
+
+
+
 Playwright Timeouts — Recap Notes
 
 1️⃣ ASSERTION Timeout (expect)
@@ -87,10 +137,4 @@ await page.waitForLoadState('networkidle')
 await page.waitForURL(...)
 await page.waitForSelector(...)
 
-https://playwright.dev/docs/test-agents
 
-Install mcp server -> npx playwright init-agents --loop=vscode
-/Users/abinash/Documents/Personal/Code Worspace/Playwright/PlaywrightJavascript/tests/Calendar.spec.js
-
-https://playwright.dev/agent-cli/introduction
-https://github.com/microsoft/playwright-cli

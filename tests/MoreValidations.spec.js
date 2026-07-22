@@ -1,10 +1,9 @@
-   const {test,expect} = require('@playwright/test')
+const { test, expect } = require('@playwright/test')
 
-//test.describe.configure({mode:'parallel'});
-//test.describe.configure({mode:'serial'});
+//test.describe.configure({mode:'parallel'});  //This runs all the tests in the file in parallel, but individual tests will run in sequence
+//test.describe.configure({mode:'serial'});    //This runs all the tests in the file in sequence, difference is if one test fails, the other tests will not run. This is beneficial if one test is dependent on the other test, like login and then add to cart, if login fails, add to cart will not run
 
-test("@Web Popup validations",async({page})=>
-{
+test("@Web Popup validations", async ({ page }) => {
     await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
 
     // await page.goto("http://google.com");
@@ -13,38 +12,32 @@ test("@Web Popup validations",async({page})=>
     await expect(page.locator("#displayed-text")).toBeVisible();
     await page.locator("#hide-textbox").click();
     await expect(page.locator("#displayed-text")).toBeHidden();
-   // await page.pause();
-    page.on('dialog',dialog => dialog.accept());  // to handel alert,confirm,prompt popups - windows based popups
+    // await page.pause();
+    page.on('dialog', dialog => dialog.accept());  // to handel alert,confirm,prompt popups - windows based popups
     await page.locator("#confirmbtn").click();
     await page.locator("#mousehover").hover();
     const framesPage = page.frameLocator("#courses-iframe");
     await framesPage.locator("li a[href*='lifetime-access']:visible").click();
-    const textCheck =await framesPage.locator(".text h2").textContent();
+    const textCheck = await framesPage.locator(".text h2").textContent();
     console.log(textCheck.split(" ")[1]);
 
 
 })
 
-test("Screenshot & Visual comparision",async({page})=>
-{
+test("Screenshot & Visual comparision", async ({ page }) => {
     await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
     await expect(page.locator("#displayed-text")).toBeVisible();
-    await page.locator('#displayed-text').screenshot({path:'partialScreenshot.png'});
+    await page.locator('#displayed-text').screenshot({ path: 'partialScreenshot.png' });
     await page.locator("#hide-textbox").click();
-    await page.screenshot({path: 'screenshot.png'});
+    await page.screenshot({ path: 'screenshot.png' });
     await expect(page.locator("#displayed-text")).toBeHidden();
 });
 
 //screenshot -store -> screenshot -> 
-test.only('visual',async({page})=>
-{
+test.only('visual', async ({ page }) => {
     //make payment -when you 0 balance
     await page.goto("https://rahulshettyacademy.com/loginpagePractise/");
     expect(await page.screenshot()).toMatchSnapshot('landing.png');
 
 })
-
-
-
-
 
